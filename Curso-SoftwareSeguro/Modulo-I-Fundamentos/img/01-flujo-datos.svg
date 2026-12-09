@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 2620" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,3 L0,6 z" fill="#444"/></marker></defs>
+<rect x="0" y="0" width="1220" height="2620" fill="#fbfcfe" stroke="#dde2ec"/>
+<path d="M570,170 L570,210" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#arr)"/>
+<path d="M570,270 L570,310" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#arr)"/>
+<path d="M570,380 L570,420" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#arr)"/>
+<path d="M570,510 L570,540" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="576" y="525" font-size="11" fill="#333" text-anchor="middle">Si (dentro de IIS)</text>
+<path d="M680,465 L820,450" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="750" y="444" font-size="11" fill="#333" text-anchor="middle">No</text>
+<path d="M940,490 L940,565 L700,565" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#arr)"/>
+<path d="M570,590 L570,630" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#arr)"/>
+<path d="M570,700 L570,740" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#arr)"/>
+<path d="M680,785 L820,770" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="750" y="764" font-size="11" fill="#333" text-anchor="middle">Si</text>
+<path d="M940,800 L940,830" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#arr)"/>
+<path d="M570,830 L570,860" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="576" y="845" font-size="11" fill="#333" text-anchor="middle">No</text>
+<path d="M570,930 L570,970" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#arr)"/>
+<path d="M680,1015 L820,1000" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="750" y="994" font-size="11" fill="#333" text-anchor="middle">No</text>
+<path d="M570,1060 L570,1090" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="576" y="1075" font-size="11" fill="#333" text-anchor="middle">Si</text>
+<path d="M570,1150 L570,1190" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#arr)"/>
+<path d="M680,1235 L820,1220" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="750" y="1214" font-size="11" fill="#333" text-anchor="middle">No</text>
+<path d="M570,1280 L570,1310" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="576" y="1295" font-size="11" fill="#333" text-anchor="middle">Si</text>
+<path d="M570,1370 L570,1410" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#arr)"/>
+<path d="M680,1450 L820,1440" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="750" y="1434" font-size="11" fill="#333" text-anchor="middle">No</text>
+<path d="M570,1490 L570,1520" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="576" y="1505" font-size="11" fill="#333" text-anchor="middle">Si</text>
+<path d="M570,1580 L570,1620" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#arr)"/>
+<path d="M570,1690 L570,1730" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#arr)"/>
+<path d="M680,1775 L820,1765" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="750" y="1759" font-size="11" fill="#333" text-anchor="middle">No</text>
+<path d="M570,1820 L570,1850" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="576" y="1835" font-size="11" fill="#333" text-anchor="middle">Si</text>
+<path d="M570,1910 L570,1950" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#arr)"/>
+<path d="M570,2020 L570,2060" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#arr)"/>
+<path d="M570,2110 L570,2150" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#arr)"/>
+<path d="M570,2200 L570,2240" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#arr)"/>
+<path d="M570,2290 L570,2330" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#arr)"/>
+<path d="M570,2380 L570,2420" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="440" y="34" font-size="15" font-weight="700" fill="#1b2130">Diagrama de flujo — Viaje de un dato (app web ASP.NET Core)</text>
+<text x="440" y="54" font-size="15" font-weight="700" fill="#1b2130">SPA React 19 → IIS → ASP.NET Core (hexagonal, .NET 10) → Oracle 19c</text>
+<rect x="440" y="110" width="260" height="60" rx="20" fill="#d5e8d4" stroke="#82b366" stroke-width="1.6"/>
+<text x="570" y="137" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="700">INICIO</text>
+<text x="570" y="151" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="700">El usuario interactua con la SPA</text>
+<rect x="440" y="210" width="260" height="60" rx="6" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.6"/>
+<text x="570" y="237" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="400">La SPA React envia la request</text>
+<text x="570" y="251" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="400">HTTPS / TLS :443 (token JWT / cookie de sesion)</text>
+<rect x="440" y="310" width="260" height="70" rx="6" fill="#b0e3e6" stroke="#0e8088" stroke-width="1.6"/>
+<text x="570" y="335" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="700">IIS recibe en :443</text>
+<text x="570" y="349" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="700">🔒 AQUI TERMINA EL TLS</text>
+<text x="570" y="363" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="700">(sirve estaticos + hospeda la API)</text>
+<polygon points="570,420 680,465 570,510 460,465" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.6"/>
+<text x="570" y="455" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="400">Hosting del</text>
+<text x="570" y="469" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="400">ASP.NET Core Module:</text>
+<text x="570" y="483" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="400">in-process?</text>
+<rect x="440" y="540" width="260" height="50" rx="6" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.6"/>
+<text x="570" y="562" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="400">La request entra al</text>
+<text x="570" y="576" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="400">pipeline de middleware</text>
+<rect x="440" y="630" width="260" height="70" rx="6" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.6"/>
+<text x="570" y="655" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="400">UseForwardedHeaders</text>
+<text x="570" y="669" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="400">restaura IP y esquema reales</text>
+<text x="570" y="683" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="400">(X-Forwarded-For / -Proto, solo KnownProxies)</text>
+<polygon points="570,740 680,785 570,830 460,785" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.6"/>
+<text x="570" y="782" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="400">La request</text>
+<text x="570" y="796" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="400">llego por HTTP?</text>
+<rect x="440" y="860" width="260" height="70" rx="6" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.6"/>
+<text x="570" y="885" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="400">UseAuthentication</text>
+<text x="570" y="899" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="400">valida el token JWT / cookie de sesion</text>
+<text x="570" y="913" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="400">→ puebla HttpContext.User</text>
+<polygon points="570,970 680,1015 570,1060 460,1015" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.6"/>
+<text x="570" y="1012" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="400">Credenciales</text>
+<text x="570" y="1026" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="400">validas?</text>
+<rect x="440" y="1090" width="260" height="60" rx="6" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.6"/>
+<text x="570" y="1117" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="400">UseAuthorization</text>
+<text x="570" y="1131" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="400">evalua [Authorize] / roles / policies</text>
+<polygon points="570,1190 680,1235 570,1280 460,1235" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.6"/>
+<text x="570" y="1232" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="400">Tiene permiso</text>
+<text x="570" y="1246" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="400">sobre el recurso?</text>
+<rect x="440" y="1310" width="260" height="60" rx="6" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.6"/>
+<text x="570" y="1337" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="400">Adaptador de entrada (Controller REST)</text>
+<text x="570" y="1351" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="400">deserializa y valida el DTO</text>
+<polygon points="570,1410 680,1450 570,1490 460,1450" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.6"/>
+<text x="570" y="1454" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="400">DTO valido?</text>
+<rect x="440" y="1520" width="260" height="60" rx="6" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.6"/>
+<text x="570" y="1547" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="400">Caso de uso</text>
+<text x="570" y="1561" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="400">abre la transaccion (frontera transaccional)</text>
+<rect x="440" y="1620" width="260" height="70" rx="6" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.6"/>
+<text x="570" y="1645" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="400">Dominio (arquitectura hexagonal)</text>
+<text x="570" y="1659" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="400">aplica invariantes y reglas de negocio</text>
+<text x="570" y="1673" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="400">(no sabe que Oracle existe)</text>
+<polygon points="570,1730 680,1775 570,1820 460,1775" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.6"/>
+<text x="570" y="1772" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="400">Cumple las</text>
+<text x="570" y="1786" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="400">invariantes?</text>
+<rect x="440" y="1850" width="260" height="60" rx="6" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.6"/>
+<text x="570" y="1877" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="400">Adaptador de salida (puertos)</text>
+<text x="570" y="1891" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="400">EF Core (proveedor Oracle) + Dapper</text>
+<rect x="440" y="1950" width="260" height="70" rx="6" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.6"/>
+<text x="570" y="1975" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="400">Oracle (base de datos)</text>
+<text x="570" y="1989" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="400">EF Core traduce LINQ a SQL parametrizado</text>
+<text x="570" y="2003" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="400">+ integraciones externas por HTTP (APIs de terceros)</text>
+<rect x="440" y="2060" width="260" height="50" rx="6" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.6"/>
+<text x="570" y="2089" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="400">El caso de uso hace commit de la transaccion</text>
+<rect x="440" y="2150" width="260" height="50" rx="6" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.6"/>
+<text x="570" y="2179" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="400">El Controller serializa la respuesta JSON (DTO)</text>
+<rect x="440" y="2240" width="260" height="50" rx="6" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.6"/>
+<text x="570" y="2269" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="400">IIS devuelve la respuesta por HTTPS a la SPA</text>
+<rect x="440" y="2330" width="260" height="50" rx="6" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.6"/>
+<text x="570" y="2359" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="400">La SPA renderiza el resultado para el usuario</text>
+<rect x="470" y="2420" width="200" height="50" rx="20" fill="#d5e8d4" stroke="#82b366" stroke-width="1.6"/>
+<text x="570" y="2449" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="700">FIN</text>
+<rect x="820" y="410" width="240" height="80" rx="6" fill="#f5d9b8" stroke="#d97706" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="940" y="440" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="400">IIS hace de reverse proxy y reenvia a</text>
+<text x="940" y="454" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="400">Kestrel por loopback (HTTP plano) ⚠</text>
+<text x="940" y="468" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="400">tramo a proteger / ForwardedHeaders</text>
+<rect x="820" y="740" width="240" height="60" rx="6" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.6"/>
+<text x="940" y="767" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="400">UseHttpsRedirection</text>
+<text x="940" y="781" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="400">responde 308 → redirige a HTTPS</text>
+<rect x="820" y="830" width="240" height="50" rx="20" fill="#d5e8d4" stroke="#82b366" stroke-width="1.6"/>
+<text x="940" y="859" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="700">El navegador reintenta por HTTPS</text>
+<rect x="820" y="975" width="240" height="50" rx="10" fill="#f8cecc" stroke="#b85450" stroke-width="1.6"/>
+<text x="940" y="997" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="400">401 Unauthorized</text>
+<text x="940" y="1011" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="400">(corta el pipeline)</text>
+<rect x="820" y="1195" width="240" height="50" rx="10" fill="#f8cecc" stroke="#b85450" stroke-width="1.6"/>
+<text x="940" y="1217" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="400">403 Forbidden</text>
+<text x="940" y="1231" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="400">(corta el pipeline)</text>
+<rect x="820" y="1415" width="240" height="50" rx="10" fill="#f8cecc" stroke="#b85450" stroke-width="1.6"/>
+<text x="940" y="1444" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="400">400 Bad Request</text>
+<rect x="820" y="1735" width="240" height="60" rx="10" fill="#f8cecc" stroke="#b85450" stroke-width="1.6"/>
+<text x="940" y="1762" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="400">rollback → 409 / 422</text>
+<text x="940" y="1776" font-size="11" fill="#1b2130" text-anchor="middle" font-weight="400">(regla de negocio violada)</text>
+<text x="260" y="2512" font-size="10" fill="#555">Puntos de la consigna:</text>
+<text x="260" y="2525" font-size="10" fill="#555">(1) el ORDEN del pipeline es el control de acceso → autenticar antes de autorizar, routing antes de authorization, ForwardedHeaders primero.</text>
+<text x="260" y="2538" font-size="10" fill="#555">(2) el TLS termina en IIS (borde), no en Kestrel.</text>
+<text x="260" y="2551" font-size="10" fill="#555">(3) en hosting out-of-process el tramo IIS→Kestrel viaja en HTTP plano: riesgo de sniffing/MITM interno;</text>
+<text x="260" y="2564" font-size="10" fill="#555">    ForwardedHeaders restaura IP/esquema reales y debe limitarse a KnownProxies (si no, se puede spoofear la IP).</text>
+</svg>
