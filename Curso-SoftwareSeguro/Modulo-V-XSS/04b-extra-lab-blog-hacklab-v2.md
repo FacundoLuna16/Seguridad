@@ -1,12 +1,12 @@
 ![Origen](https://img.shields.io/badge/Origen-Curso%20Empresa-blueviolet)
 ![Plataforma](https://img.shields.io/badge/Plataforma-softwareseguro.com.ar-informational)
 ![Módulo](https://img.shields.io/badge/M%C3%B3dulo-V%20XSS-blue)
-![Objetivo](https://img.shields.io/badge/Objetivo-4%20Lab%20Blog%20Hacklab%20v2-green)
+![Objetivo](https://img.shields.io/badge/Extra-Lab%20Blog%20Hacklab%20v2-orange)
 ![Categoría](https://img.shields.io/badge/Vulnerabilidad-Stored%20XSS%20encadenado%20%2B%20CSP%20bypass-critical)
 
-# 🔗 Objetivo 4 — Laboratorio "Blog Hacklab v2" (Stored XSS encadenado + bypass de `script-src *`)
+# 🔗 EXTRA — Laboratorio "Blog Hacklab v2" (Stored XSS encadenado + bypass de `script-src *`)
 
-> ℹ️ **Nota:** Entrega del **Módulo V** del curso de ciberseguridad pagado por la empresa en la plataforma [softwareseguro.com.ar](https://courses.softwareseguro.com.ar). Solo **~3%** lo resolvió.
+> ℹ️ **Nota:** Lab **#43** (HackLab 2025). **NO es el Objetivo 4 del curso** (ese es [Blog Hacklab #29](04-lab-blog-hacklab.md)); lo resolví igual como **extra** por ser la versión difícil (solo **~3%** lo resolvió). Entrega del **Módulo V** del curso de ciberseguridad pagado por la empresa en [softwareseguro.com.ar](https://courses.softwareseguro.com.ar).
 
 ---
 
