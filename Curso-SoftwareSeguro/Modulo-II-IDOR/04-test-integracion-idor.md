@@ -11,154 +11,110 @@
 
 ## 🎯 Consigna
 
-Sobre un proyecto propio (Web API ASP.NET Core), implementar **al menos un test automatizado** que verifique que un **usuario autenticado NO pueda** acceder, consultar, modificar o eliminar recursos **de otro usuario**. Adjuntar el código del test y **una captura de su ejecución**.
+Implementar **al menos un test automatizado** que verifique que un **usuario autenticado NO pueda** acceder, consultar, modificar o eliminar recursos **de otro usuario** (IDOR). Adjuntar el código del test y **una captura de su ejecución**.
 
-> 🔒 **Nota de anonimización:** el test se muestra sobre un `OrdersController` de ejemplo (el mismo del [Objetivo 2](./02-defensa-ownership-check.md)), equivalente al patrón del proyecto real pero sin datos ni nombres internos.
+> 🔒 **Anonimización:** el proyecto real en el que trabajo **ya tiene** un test de integración que verifica esto (ver la nota al final). Como ese proyecto es confidencial, acá se entrega un **proyecto demo equivalente y ejecutable** (`OrdersController`, mismo patrón de test), cuya ejecución es la captura de abajo.
+
+**Código ejecutable:** [`demo-idor-test/`](./demo-idor-test) — API (`DemoApi`) + tests (`DemoApi.Tests`), .NET 10 + EF Core InMemory + xUnit.
 
 ---
 
 ## 🧰 Enfoque
 
-Se usa **`WebApplicationFactory<Program>`** (paquete `Microsoft.AspNetCore.Mvc.Testing`) para levantar la API en memoria, junto con:
+Se usa **`WebApplicationFactory<Program>`** (`Microsoft.AspNetCore.Mvc.Testing`) para levantar la API en memoria, con **EF Core InMemory** y un esquema de autenticación de prueba: la identidad sale de un header `X-User-Id` que **simula el token**. Así la prueba puede "ser" el atacante (usuario A) y pedir recursos de la víctima (usuario B).
 
-- **EF Core InMemory** para no depender de una base real.
-- Un **esquema de autenticación de prueba** (`TestAuthHandler`) que inyecta la identidad del usuario con el que corremos cada caso, leyendo un header `X-Test-User`. Así podemos "ser" el atacante (usuario A) y pedir recursos de la víctima (usuario B).
+El controlador bajo prueba es el **corregido del [Objetivo 2](./02-defensa-ownership-check.md)**: el `userId` sale **de los claims** y la propiedad se valida **dentro de la consulta** (`Where(o => o.Id == id && o.UserId == userId)`), respondiendo **404** cuando el recurso no es del usuario.
 
-El test clave: **el usuario A intenta leer / borrar una orden del usuario B y debe recibir `404` (no `200`), y la orden de B debe seguir existiendo.**
+Se siembra una orden **`1043` del usuario `user-B`** (la víctima).
 
 ---
 
-## 1️⃣ Handler de autenticación de prueba
+## 1️⃣ Los tests (xUnit)
 
 ```csharp
-public class TestAuthHandler : AuthenticationHandler<AuthenticationSchemeOptions>
+public class OrdersIdorTests : IClassFixture<WebApplicationFactory<Program>>
 {
-    public const string Scheme = "Test";
+    private readonly WebApplicationFactory<Program> _factory;
+    public OrdersIdorTests(WebApplicationFactory<Program> factory) => _factory = factory;
 
-    public TestAuthHandler(IOptionsMonitor<AuthenticationSchemeOptions> o,
-        ILoggerFactory l, UrlEncoder e, ISystemClock c) : base(o, l, e, c) { }
-
-    protected override Task<AuthenticateResult> HandleAuthenticateAsync()
+    // Me "logueo" como ese usuario (el header simula el token)
+    private HttpClient ComoUsuario(string? userId)
     {
-        // La prueba indica QUIÉN está logueado con el header X-Test-User
-        if (!Request.Headers.TryGetValue("X-Test-User", out var userId))
-            return Task.FromResult(AuthenticateResult.NoResult());
-
-        var claims = new[] { new Claim(ClaimTypes.NameIdentifier, userId.ToString()) };
-        var identity = new ClaimsIdentity(claims, Scheme);
-        var ticket = new AuthenticationTicket(new ClaimsPrincipal(identity), Scheme);
-        return Task.FromResult(AuthenticateResult.Success(ticket));
-    }
-}
-```
-
-## 2️⃣ Factory que reemplaza auth y base por versiones de prueba
-
-```csharp
-public class ApiFactory : WebApplicationFactory<Program>
-{
-    protected override void ConfigureWebHost(IWebHostBuilder builder)
-    {
-        builder.ConfigureServices(services =>
-        {
-            // Reemplazar la base real por InMemory
-            services.RemoveAll<DbContextOptions<AppDbContext>>();
-            services.AddDbContext<AppDbContext>(o => o.UseInMemoryDatabase("idor-tests"));
-
-            // Reemplazar el esquema de auth por el de prueba
-            services.AddAuthentication(TestAuthHandler.Scheme)
-                    .AddScheme<AuthenticationSchemeOptions, TestAuthHandler>(
-                        TestAuthHandler.Scheme, _ => { });
-
-            // Sembrar datos: la orden 1043 es del usuario B (la víctima)
-            using var scope = services.BuildServiceProvider().CreateScope();
-            var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-            db.Database.EnsureCreated();
-            if (!db.Orders.Any())
-            {
-                db.Orders.Add(new Order { Id = 1043, UserId = "user-B",
-                    Total = 999, ShippingAddress = "Calle Falsa 123" });
-                db.SaveChanges();
-            }
-        });
-    }
-}
-```
-
-## 3️⃣ Los tests (xUnit)
-
-```csharp
-public class OrdersIdorTests : IClassFixture<ApiFactory>
-{
-    private readonly ApiFactory _factory;
-    public OrdersIdorTests(ApiFactory factory) => _factory = factory;
-
-    private HttpClient ClientAs(string userId)
-    {
-        var client = _factory.CreateClient();
-        client.DefaultRequestHeaders.Add("X-Test-User", userId); // me logueo como ese user
-        return client;
+        var cliente = _factory.CreateClient();
+        if (userId is not null) cliente.DefaultRequestHeaders.Add("X-User-Id", userId);
+        return cliente;
     }
 
-    // CASO PRINCIPAL: el usuario A NO puede LEER la orden del usuario B
-    [Fact]
-    public async Task UsuarioA_NoPuedeLeer_OrdenDeOtroUsuario()
+    [Fact] // Control positivo: el dueño SÍ ve su propia orden
+    public async Task El_dueno_ve_su_propia_orden()
     {
-        var atacante = ClientAs("user-A");               // soy A
-        var resp = await atacante.GetAsync("/api/orders/1043"); // orden de B
-        Assert.Equal(HttpStatusCode.NotFound, resp.StatusCode); // 404, NO 200
-    }
-
-    // El usuario A NO puede BORRAR la orden del usuario B, y la orden sobrevive
-    [Fact]
-    public async Task UsuarioA_NoPuedeBorrar_OrdenDeOtroUsuario()
-    {
-        var atacante = ClientAs("user-A");
-        var del = await atacante.DeleteAsync("/api/orders/1043");
-        Assert.Equal(HttpStatusCode.NotFound, del.StatusCode);
-
-        // Verificación: el dueño B todavía ve su orden (no se borró)
-        var duenio = ClientAs("user-B");
-        var get = await duenio.GetAsync("/api/orders/1043");
-        Assert.Equal(HttpStatusCode.OK, get.StatusCode);
-    }
-
-    // Control positivo: el dueño B SÍ puede leer su propia orden
-    [Fact]
-    public async Task UsuarioB_SiPuedeLeer_SuPropiaOrden()
-    {
-        var duenio = ClientAs("user-B");
-        var resp = await duenio.GetAsync("/api/orders/1043");
+        var resp = await ComoUsuario("user-B").GetAsync("/api/orders/1043");
         Assert.Equal(HttpStatusCode.OK, resp.StatusCode);
     }
+
+    [Fact] // IDOR + anti-enumeración: el ajeno y el inexistente devuelven el MISMO 404
+    public async Task El_ajeno_y_el_inexistente_devuelven_el_mismo_404()
+    {
+        var atacante = ComoUsuario("user-A");                          // soy A
+        var ajeno = await atacante.GetAsync("/api/orders/1043");       // orden de B
+        var inexistente = await atacante.GetAsync("/api/orders/9999"); // no existe
+
+        Assert.Equal(HttpStatusCode.NotFound, ajeno.StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, inexistente.StatusCode);
+    }
+
+    [Fact] // No puede borrar la orden ajena, y la orden sobrevive
+    public async Task No_puede_borrar_la_orden_ajena()
+    {
+        var del = await ComoUsuario("user-A").DeleteAsync("/api/orders/1043");
+        Assert.Equal(HttpStatusCode.NotFound, del.StatusCode);
+
+        var sigueExistiendo = await ComoUsuario("user-B").GetAsync("/api/orders/1043");
+        Assert.Equal(HttpStatusCode.OK, sigueExistiendo.StatusCode);
+    }
+
+    [Fact] // Sin sesión -> 401
+    public async Task Sin_sesion_devuelve_401()
+    {
+        var resp = await ComoUsuario(null).GetAsync("/api/orders/1043");
+        Assert.Equal(HttpStatusCode.Unauthorized, resp.StatusCode);
+    }
 }
 ```
 
-> Si el controlador tuviera el IDOR del Obj 2 (sin filtrar por propietario), el primer test fallaría con `200 OK` en vez de `404` → el test **detecta la regresión**. Con el controlador corregido, los tres pasan.
+> El test clave es **`El_ajeno_y_el_inexistente_devuelven_el_mismo_404`**: no solo prueba que el atacante no accede al recurso ajeno, sino que la API **responde igual** para "no es tuyo" y "no existe" → no filtra la existencia del recurso (**anti-enumeración**). Si el controlador tuviera el IDOR del Obj 2 (sin filtrar por propietario), el recurso ajeno devolvería `200` y el test fallaría: **detecta la regresión**.
+
+El código completo de la API bajo prueba (`OrdersController`, `AppDbContext`, auth de prueba y seed) está en [`demo-idor-test/DemoApi/Program.cs`](./demo-idor-test/DemoApi/Program.cs).
 
 ---
 
 ## 📸 Evidencia de ejecución
 
-> 🖼️ **TODO (tu parte):** correr los tests (`dotnet test`) y pegar la captura de la ejecución en verde en `./img/04-tests-idor.png`, luego descomentar la línea de abajo.
+Ejecutando `dotnet test` sobre el demo — **4/4 pasan**:
 
-<!-- ![Ejecución de los tests IDOR en verde](./img/04-tests-idor.png) -->
+![Ejecución de los tests IDOR en verde](./img/04-tests-idor.png)
 
 ```bash
-dotnet test --filter OrdersIdorTests
-# Passed!  - Failed: 0, Passed: 3, Skipped: 0
+dotnet test DemoApi.Tests
+# Passed!  -  Failed: 0,  Passed: 4,  Skipped: 0,  Total: 4,  Duration: 333 ms
 ```
 
 ---
 
-## 📦 Paquetes necesarios
+## 🏢 Verificación en el proyecto real
 
-```xml
-<PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="8.0.*" />
-<PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="8.0.*" />
-<PackageReference Include="xunit" Version="2.*" />
-<PackageReference Include="xunit.runner.visualstudio" Version="2.*" />
+El proyecto real (una Web API ASP.NET Core en la que trabajo) **ya cuenta con esta protección y con su test de integración**. El caso equivalente verifica —sobre el borde HTTP real, con el caso de uso doblado— que **pedir un recurso ajeno por su identificador devuelve el mismo `404` que uno inexistente**, que el **titular sí ve el suyo** y que **sin sesión responde `401`**. Ese test **pasa** en el pipeline del proyecto. Acá se reproduce el mismo patrón de forma anonimizada y ejecutable.
+
+---
+
+## 📦 Cómo correrlo
+
+```bash
+cd demo-idor-test
+dotnet test
 ```
+
+**Paquetes:** `Microsoft.AspNetCore.Mvc.Testing`, `Microsoft.EntityFrameworkCore.InMemory`, `xunit`.
 
 ## 📚 Recursos consultados
 
