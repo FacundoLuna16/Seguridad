@@ -36,25 +36,44 @@ La **Ley 25.326 de Protección de los Datos Personales** (Argentina, reglamentad
 
 ---
 
-## 2️⃣ Revisión del proyecto por IDOR
+## 2️⃣ Revisión del proyecto por IDOR (antecedentes + código)
 
-En la aplicación auditada (gestión multiempresa) se revisó el código buscando los **patrones típicos** que producen IDOR/BOLA:
+> *(Revisión real del proyecto en el que trabajo, descrita de forma anonimizada: sin nombres propios, rutas, tablas ni identificadores internos.)*
 
-- **Endpoints que reciben un `id` y consultan sin filtrar por dueño/tenant**: ej. `FindAsync(id)` o `Where(x => x.Id == id)` sin agregar `&& x.OwnerId == userId` (o `&& x.TenantId == tenantActual`).
-- **Identidad/tenant tomados de la petición** (query string, body, header `X-...`) en lugar de los **claims del token**.
-- **Endpoints de listado** que reciben el `userId`/`tenantId` por parámetro.
-- **Objetos vinculados** (detalle de una entidad padre) a los que se accede por su id sin revalidar que el padre sea del usuario.
+### ¿Hubo antecedentes? Sí.
 
-**Mitigaciones verificadas / recomendadas** (defensa en profundidad):
+El **sistema anterior** que este proyecto reemplaza presentaba **control de acceso roto** (la raíz de los IDOR). Hallazgos relevados en la auditoría del sistema actual:
 
-- La identidad del usuario y su empresa se toman **siempre del token** (`ClaimTypes.NameIdentifier` / claim de tenant), nunca del cliente.
-- Las consultas incluyen el filtro de propiedad **dentro del `Where`** (ownership/tenant check), no en un `if` posterior.
-- **Filtro global por tenant** en EF Core (`HasQueryFilter(e => e.TenantId == _tenantActual)`) como red de seguridad para que ninguna consulta "se olvide" el filtro.
-- Autorización **basada en recursos** (`IAuthorizationService`) para las reglas que no son solo "es mío" (ver [Obj 3](./03-defensa-autorizacion-por-recurso.md)).
-- Respuestas **404** uniformes para no filtrar la existencia de recursos ajenos.
-- **Tests de integración** que verifican el acceso cruzado entre usuarios/empresas (ver [Obj 4](./04-test-integracion-idor.md)).
+- El control de acceso a pantallas era una **whitelist de rutas hardcodeada por área**, no una matriz rol→permiso. **4 de 12 áreas no tenían rama** en ese switch y **2 pantallas saltaban la validación**.
+- Los permisos puntuales eran **flags booleanos** (una columna nueva por cada permiso).
+- **No había filtro de autenticación centralizado** en la API pública expuesta a Internet.
+- El **gate de nivel de identidad estaba del lado del cliente**: un solo endpoint lo validaba en el servidor.
+- La identidad del usuario vivía en **propiedades estáticas de proceso** y se usaba para auditar.
+- Existían **usuarios "backdoor" por CSV** (sin expiración ni auditoría) y una función que **salteaba una validación devolviendo `true`**.
+- Una validación con efecto de negocio **se podía saltear eliminando la petición desde el cliente**, porque el avance lo decidía el frontend.
 
-> *(Hallazgos y mitigaciones descritos de forma genérica/anonimizada; no se exponen rutas, tablas ni datos internos del proyecto.)*
+> Conclusión del antecedente: el sistema viejo **no tenía un mecanismo de autorización, tenía una lista de excepciones** — terreno fértil para IDOR / BOLA.
+
+### Revisión del diseño/código nuevo
+
+Sobre esa base se **catalogaron los casos de abuso** de control de acceso y se les asignó control. Los de tipo IDOR/BOLA encontrados y considerados:
+
+| Caso | Tipo |
+|---|---|
+| Pedir `GET /recursos/{id}` con el id de un recurso ajeno | **IDOR de recurso** (horizontal) |
+| Operar sobre otra entidad pasando su identificador (p. ej. su CUIT) en el request | Escalada **horizontal** entre entidades |
+| Token de un área/perfil invocando endpoints de otro | Escalada **vertical** (BFLA) |
+| Distinguir "no existe" de "no autorizado" por el código de respuesta y barrer el padrón | **Enumeración** |
+| Mandar campos como `estado` / `matrícula` / `asignado` en el body de un `PUT` legítimo | **Mass assignment** |
+
+**Mitigaciones adoptadas en el código nuevo:**
+
+- **Denegación por omisión verificada por el build**: un **test de arquitectura rompe el pipeline** si un endpoint no declara su política → ningún endpoint queda accesible "por olvido".
+- **La decisión de autorización vive en el caso de uso**, no en el controlador: así la API REST, los jobs y las integraciones pasan por el **mismo control** (no hay "lectura protegida, escritura no").
+- **Autorización en dos filtros en serie**: (1) **funcional** — ¿el rol puede ejecutar esta acción? (del token + tabla cacheada); (2) **de recurso** — ¿este actor puede sobre **ESTE** objeto?, evaluado en el caso de uso **después de cargar el recurso**. El segundo filtro es el que evita el IDOR.
+- **Respuesta uniforme** para no revelar existencia (anti-enumeración).
+- Control específico contra **mass assignment** (no bindear campos sensibles desde el body).
+- Para servicios sin usuario (jobs/integraciones): **identidad propia** y un conjunto **acotado** de acciones, no permisos amplios "porque son internos".
 
 ---
 
